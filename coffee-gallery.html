@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Coffee Gallery – The Coffee Corner</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Browse our coffee gallery and watch how we brew the perfect cup." />
+  <link rel="canonical" href="https://www.example.com/coffee-gallery.html" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    .gallery { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .gallery img { width: 100%; height: auto; max-width: 360px; border-radius: 12px; }
+    .gallery figure { margin: 0; }
+    .video-wrap { max-width: 720px; margin: 2rem auto; }
+    .center { text-align: center; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav">
+      <a class="brand" href="/">The Coffee Corner</a>
+      <ul class="links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="coffee-gallery.html" aria-current="page">Gallery</a></li>
+        <li><a href="sitemap.html">Sitemap</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1 class="center">Coffee Gallery</h1>
+    <section class="gallery" aria-label="Coffee images">
+      <figure>
+        <img src="assets/images/coffee-1.jpg" alt="Espresso shot" width="360" height="240" loading="lazy" decoding="async">
+      </figure>
+      <figure>
+        <img src="assets/images/coffee-2.jpg" alt="Latte art" width="360" height="240" loading="lazy" decoding="async">
+      </figure>
+      <figure>
+        <img src="assets/images/coffee-3.jpg" alt="Pour-over brew" width="360" height="240" loading="lazy" decoding="async">
+      </figure>
+      <figure>
+        <img src="assets/images/coffee-4.jpg" alt="Cold brew over ice" width="360" height="240" loading="lazy" decoding="async">
+      </figure>
+      <figure>
+        <img src="assets/images/coffee-5.jpg" alt="Coffee beans close-up" width="360" height="240" loading="lazy" decoding="async">
+      </figure>
+      <figure>
+        <img src="assets/images/coffee-6.jpg" alt="Croissant and cappuccino" width="360" height="240" loading="lazy" decoding="async">
+      </figure>
+    </section>
+
+    <section class="video-wrap">
+      <h2 class="center">How We Brew</h2>
+      <!-- Lazy-load the video via IntersectionObserver -->
+      <video id="brewVideo"
+             width="720" height="405"
+             controls
+             preload="none"
+             poster="assets/images/coffee-3.jpg"
+             playsinline>
+        <!-- No src initially; it will be set when in view -->
+        Sorry, your browser doesn’t support HTML5 video.
+      </video>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="y"></span> The Coffee Corner</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Lazy load the video source when it enters the viewport
+    const v = document.getElementById('brewVideo');
+    const videoSrc = "assets/video/coffee-brewing.mp4";
+
+    const onIntersect = (entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          if (!v.getAttribute('src')) v.setAttribute('src', videoSrc);
+          obs.disconnect();
+        }
+      });
+    };
+    const io = new IntersectionObserver(onIntersect, { threshold: 0.25 });
+    io.observe(v);
+  </script>
+</body>
+</html>
